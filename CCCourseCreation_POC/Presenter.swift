@@ -57,6 +57,16 @@ class Presenter: ObservableObject{
             }
         }
     }
+    func getScreenIndex() -> Int{
+        if selectedTab == .courseDetails{
+            return 1
+        }else if selectedTab == .courseContent{
+            return 2
+        }else if selectedTab == .pricingPublish{
+            return 3
+        }
+        return 0
+     }
     
     func removePlan(id: UUID) {
         pricingPlans.removeAll { $0.id == id }

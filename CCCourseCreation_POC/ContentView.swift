@@ -114,7 +114,7 @@ struct ContentView: View {
                 .frame(height: 5)
                 .frame(maxWidth: .infinity)
 
-            Text("1/3")
+            Text("\(presenter.getScreenIndex())/3")
                 .font(.system(size: 11, weight: .bold))
                 .foregroundColor(Color(hexString: "#94a3b8"))
         }.padding(.horizontal, 18)

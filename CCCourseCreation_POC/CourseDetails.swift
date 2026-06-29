@@ -9,7 +9,7 @@ import SwiftUI
 
 struct CourseDetails: View {
     @State private var courseName = ""
-    @State private var showMoreConfig = true
+    @State private var showMoreConfig = false
     @State private var description = ""
     @State private var isSelected = false
     
@@ -154,35 +154,65 @@ struct CourseDetails: View {
                 }
             }
             if showMoreConfig {
-                VStack(spacing: 16) {
-                    VStack(alignment: .leading, spacing: 8) {
-                        Text("Description")
-                            .font(.system(size: 14, weight: .semibold))
-                            .foregroundColor(Color(hexString: "#0F172A"))
-                            .padding(.bottom, 8)
-                        ZStack(alignment: .topLeading) {
-                            RoundedRectangle(cornerRadius: 14)
-                                .fill(Color(hexString: "#F1F3F7"))
-                            if description.isEmpty {
-                                Text("A short line about what students will learn.")
-                                    .font(.system(size: 15))
-                                    .foregroundColor(Color(hexString: "#94A3B8"))
-                                    .padding(.horizontal, 14)
-                                    .padding(.vertical, 14)
-                                    .allowsHitTesting(false)
-                            }
-                            TextEditor(text: $description)
-                                .font(.system(size: 14))
-                                .foregroundColor(Color(hexString: "#0F172A"))
-                                .background(Color.clear)
-                                .cornerRadius(14)
+                VStack(alignment: .leading, spacing: 8) {
+                    Text("Description")
+                        .font(.system(size: 14, weight: .bold))
+                        .foregroundColor(Color(hexString: "#0F172A"))
+                        .padding(.top, 14)
+                    
+                    ZStack(alignment: .topLeading) {
+                        RoundedRectangle(cornerRadius: 10)
+                            .stroke(isSelected ? Color.blue : Color.clear,lineWidth: 1.5)
+                            .background(
+                                Color(hexString: "#F1F3F5")
+                                    .cornerRadius(10)
+                            )
+                        
+                        if description.isEmpty {
+                            Text("A short line about what students will learn.")
+                                .font(.system(size: 15, weight: .bold))
+                                .foregroundColor(Color(hexString: "#94A3B8"))
+                                .padding(12)
                         }
-                        .frame(height: 92)
-                        .onTapGesture {
-                            isSelected = true
-                        }
+                        
+                        TextEditor(text: $description)
+                            .font(.system(size: 15))
+                            .foregroundColor(Color(hexString: "#94A3B8"))
+                            .opacity(description.isEmpty ? 0.01 : 1)
+                            .cornerRadius(14)
+                            .allowsHitTesting(true)
                     }
+                    .frame(height: 92)
                 }
+                
+                Button(action: {}) {
+                    HStack {
+                        Text("Medium")
+                            .font(.system(size: 15,weight: .semibold))
+                            .foregroundColor(Color(hexString: "#0F172A"))
+                        Spacer()
+                        Text("Any")
+                            .font(.system(size: 15,weight: .regular))
+                            .foregroundColor(Color(hexString: "#94A3B8"))
+                        Image(systemName: "chevron.right")
+                            .foregroundColor(Color(hexString: "#94A3B8"))
+                    }
+                    .frame(height: 25)
+                    .padding(.horizontal, 16)
+                    .padding(.vertical, 14)
+                }
+                .background(Color.white)
+                .cornerRadius(16)
+                .clipped()
+                .shadow(color: .black.opacity(0.08), radius: 5, x: 0, y: 2)
+                
+                Text("Medium is optional — students can enroll without it.")
+                    .font(.system(size: 12.5, weight: .medium))
+                    .foregroundColor(Color(hexString: "#94A3B8"))
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .padding(.top, 10)
+                    .padding(.bottom,24)
+                
             }
         }
     }
